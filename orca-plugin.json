@@ -1,0 +1,30 @@
+{
+  "manifestVersion": 2,
+  "id": "workers-panel",
+  "name": "Workers",
+  "version": "0.1.0",
+  "description": "Read-only sidebar view of orchestration workers: one row per task, who it waits on, last activity, and a press to jump to the worker's chat.",
+  "engines": {
+    "orca": ">=1.4.286"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "workers",
+        "title": "Workers",
+        "icon": "bot",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "agent:read" },
+    { "kind": "workspace:read" },
+    { "kind": "terminal:read" },
+    { "kind": "workspace:write" }
+  ]
+}
